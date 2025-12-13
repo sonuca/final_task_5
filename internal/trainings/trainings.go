@@ -3,11 +3,12 @@ package trainings
 import (
 	"errors"
 	"fmt"
-	"github.com/Yandex-Practicum/tracker/internal/personaldata"
-	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/Yandex-Practicum/tracker/internal/personaldata"
+	"github.com/Yandex-Practicum/tracker/internal/spentenergy"
 )
 
 type Training struct {
@@ -59,17 +60,18 @@ func (t Training) ActionInfo() (string, error) {
 
 	var calories float64
 	var err error
-	if t.TrainingType == "Ходьба" {
+	switch t.TrainingType {
+	case "Ходьба":
 		calories, err = spentenergy.WalkingSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
 			return "", err
 		}
-	} else if t.TrainingType == "Бег" {
+	case "Бег":
 		calories, err = spentenergy.RunningSpentCalories(t.Steps, t.Weight, t.Height, t.Duration)
 		if err != nil {
 			return "", err
 		}
-	} else {
+	default:
 		return "", errors.New("неизвестный тип тренировки")
 	}
 

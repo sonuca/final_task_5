@@ -22,16 +22,16 @@ func Info(dataset []string, dp DataParser) {
 		// парсинг каждого значения
 		if err := dp.Parse(step); err != nil {
 			fmt.Println(err)
-			return
+			continue
 		}
-	}
 
-	// информация об активности
-	info, err := dp.ActionInfo()
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
+		// информация об активности
+		info, err := dp.ActionInfo()
+		if err != nil {
+			fmt.Println(err)
+			continue
+		}
 
-	fmt.Println(info)
+		fmt.Println(info)
+	}
 }
